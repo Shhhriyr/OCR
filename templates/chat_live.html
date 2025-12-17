@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تست OCR جاوید پردازان تحلیل فناورانه</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>چت زنده — OCR + Groq</h1>
+                    <p class="sub">ارسال پیام و تصویر برای پردازش هوش مصنوعی</p>
+                </div>
+                <button id="newChatBtn" class="new-chat-btn">چت جدید</button>
+            </div>
+        </header>
+
+        <main class="chat-wrapper">
+            <div id="messages" class="messages"></div>
+
+            <div class="composer">
+                <form id="chatForm" class="chat-form">
+                    <textarea id="messageInput" name="message" placeholder="پیام خود را بنویسید..." required></textarea>
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <div id="previewList" class="preview-list"></div>
+                    </div>
+
+                    <div id="pdfPreview" class="pdf-preview" style="display: none;">
+                        <div class="pdf-container">
+                            <embed id="pdfViewer" type="application/pdf" src="" />
+                            <button type="button" id="removePdf" class="remove-btn">×</button>
+                        </div>
+                    </div>
+
+                    <!-- پیش‌نمایش DOC/DOCX انتخاب‌شده -->
+                    <div id="docPreview" class="doc-preview" style="display: none;">
+                        <div class="doc-container">
+                            <div class="doc-info">
+                                <span id="docName"></span>
+                            </div>
+                            <button type="button" id="removeDoc" class="remove-btn">×</button>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <div class="model-selector">
+                            <label for="modelSelect">مدل:</label>
+                            <select id="modelSelect" name="model">
+                                <option value="1">Scout (17B-16E)</option>
+                                <option value="2" selected>Maverick (17B-128E)</option>
+                            </select>
+                        </div>
+
+                        <label class="file-label">
+                            انتخاب تصویر
+                            <input id="imageInput" name="image" type="file" accept="image/*" multiple>
+                        </label>
+
+                        <label class="file-label">
+                            انتخاب PDF
+                            <input id="pdfInput" name="pdf" type="file" accept="application/pdf">
+                        </label>
+
+                        <label class="file-label">
+                            انتخاب DOC/DOCX
+                            <input id="docInput" name="doc" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                        </label>
+
+                        <button id="sendBtn" type="submit" class="send-btn">ارسال</button>
+                    </div>
+                </form>
+
+                <div id="typingIndicator" class="typing" aria-hidden="true">
+                    🤖 در حال فکر کردن...
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <small>نسخه نمونه — کلید API را امن نگه دارید.</small>
+        </footer>
+    </div>
+
+    <script src="/static/chat.js"></script>
+    <script>
+        const form = document.getElementById('chatForm');
+        const input = document.getElementById('messageInput');
+
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault(); 
+                form.requestSubmit();
+            }
+        });
+    </script>
+</body>
+</html>
